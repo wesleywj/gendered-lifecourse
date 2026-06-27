@@ -1,0 +1,31 @@
+---
+title: "Test"
+output: html_document
+date: "2026-01-26"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+```{r}
+library(tidyverse)
+library(haven)
+library(arrow)
+```
+
+```{r}
+cor <- readRDS("/Users/wesleywang/Documents/University/Purdue/Academic/Projects/00_Ideation/GenderInequality_LifeTransition/Code/Data/corporatist.rds")
+
+med <- readRDS("/Users/wesleywang/Documents/University/Purdue/Academic/Projects/00_Ideation/GenderInequality_LifeTransition/Code/Data/mediterranean.rds")
+
+ps <- readRDS("/Users/wesleywang/Documents/University/Purdue/Academic/Projects/00_Ideation/GenderInequality_LifeTransition/Code/Data/post_socialist.rds")
+
+scan <- readRDS("/Users/wesleywang/Documents/University/Purdue/Academic/Projects/00_Ideation/GenderInequality_LifeTransition/Code/Data/scandinavian.rds")
+```
+
+```{r}
+df <- rbind(cor, med, ps, scan)
+write_parquet(df, "/Users/wesleywang/Documents/University/Purdue/Academic/Projects/00_Ideation/GenderInequality_LifeTransition/Code/Data/final_df.parquet")
+```
+
